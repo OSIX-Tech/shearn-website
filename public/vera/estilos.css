@@ -230,9 +230,11 @@ p { margin: 0; }
 .cta > .fine { margin-top: 16px; font-size: var(--t-small); }
 .fine a { text-underline-offset: 3px; }
 .cta > .apps { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: none; margin-top: 28px; font-size: var(--t-small); }
-/* los dos chips van juntos: en móvil bajan a otra línea a la vez */
+/* los chips van juntos: en móvil bajan a otra línea a la vez. Solo el de la web enlaza */
 .apps .chips { display: inline-flex; gap: 10px; }
-.apps .chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 500; }
+.apps .chips > * { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 500; }
+.apps .chips a { text-decoration: none; transition: background .2s; }
+.apps .chips a:hover { background: var(--sage-soft); }
 
 /* aviso de cookies (main.js lo crea si aún no has elegido) */
 .cookies {
