@@ -207,21 +207,57 @@ if (fill) {
   paint();
 }
 
-// Aviso de cookies: el mismo texto y la misma clave que el resto de weshearn.com,
-// así lo que elijas aquí vale para toda la web (y al revés).
-const consent = (() => { try { return localStorage.getItem('cookie-consent'); } catch { return null; } })();
-if (consent === null) {
+// Analítica: Google Analytics 4 solo en esta página y solo si la aceptas. La clave es propia
+// de /vera, no la 'cookie-consent' del resto de weshearn.com: aquel aviso dice que no hay
+// analítica, así que un «Aceptar» dado allí no vale como permiso aquí. Hasta que aceptas no se
+// descarga nada de Google; si luego lo retiras (enlace «Cookies» del pie) se borran sus cookies.
+const GA_ID = 'G-77RRH97XVV';
+const GA_KEY = 'vera-analytics-consent';
+const gaChoice = () => { try { return localStorage.getItem(GA_KEY); } catch { return null; } };
+
+function gaStart() {
+  window['ga-disable-' + GA_ID] = false;
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('js', new Date());
+  gtag('config', GA_ID);
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  document.head.append(s);
+}
+
+function gaStop() {
+  window['ga-disable-' + GA_ID] = true;
+  const host = location.hostname.replace(/^www\./, '');
+  for (const name of document.cookie.split(';').map((c) => c.split('=')[0].trim())) {
+    if (name !== '_ga' && !name.startsWith('_ga_')) continue;
+    for (const domain of ['', host, '.' + host]) {
+      document.cookie = name + '=; Max-Age=0; path=/' + (domain ? '; domain=' + domain : '');
+    }
+  }
+}
+
+function gaAsk() {
+  document.querySelector('.cookies')?.remove();
   const box = document.createElement('div');
   box.className = 'cookies';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Aviso de cookies');
-  box.innerHTML = '<p>Solo usamos almacenamiento técnico necesario para que la web funcione. No usamos cookies de analítica ni de publicidad.</p>'
+  box.innerHTML = '<p>Usamos Google Analytics para contar las visitas a esta página, solo si aceptas. <a href="/privacidad">Más información</a></p>'
     + '<div><button class="btn btn-sm btn-light" value="rejected">Rechazar</button><button class="btn btn-sm" value="accepted">Aceptar</button></div>';
   box.addEventListener('click', (ev) => {
     const choice = ev.target.closest('button')?.value;
     if (!choice) return;
-    try { localStorage.setItem('cookie-consent', choice); } catch { /* vuelve a salir en la próxima visita */ }
+    try { localStorage.setItem(GA_KEY, choice); } catch { /* vuelve a salir en la próxima visita */ }
     box.remove();
+    if (choice === 'accepted') gaStart(); else gaStop();
   });
   document.body.append(box);
 }
+
+if (gaChoice() === 'accepted') gaStart();
+else if (gaChoice() === null) gaAsk();
+document.querySelector('[data-cookies]')?.addEventListener('click', gaAsk);

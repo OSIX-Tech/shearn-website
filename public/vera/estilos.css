@@ -236,13 +236,16 @@ p { margin: 0; }
 .apps .chips a { text-decoration: none; transition: background .2s; }
 .apps .chips a:hover { background: var(--sage-soft); }
 
-/* aviso de cookies (main.js lo crea si aún no has elegido) */
+/* aviso de cookies (main.js lo crea si aún no has elegido): pequeño, en la esquina, sin tapar la página */
 .cookies {
-  position: fixed; z-index: 30; left: var(--m); right: var(--m); bottom: 16px; max-width: 760px; margin: 0 auto;
-  display: flex; align-items: center; gap: 14px 24px; padding: 18px 22px; border-radius: 22px; background: var(--bg);
-  box-shadow: 0 10px 40px -12px rgba(28, 29, 27, .28); font-size: var(--t-small); color: var(--muted);
+  position: fixed; z-index: 30; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(340px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 12px; padding: 16px 18px;
+  border-radius: 18px; background: var(--bg); box-shadow: 0 10px 40px -12px rgba(28, 29, 27, .28);
+  font-size: 14px; line-height: 1.45; color: var(--muted);
 }
-.cookies div { display: flex; gap: 10px; flex: none; }
+.cookies a { color: var(--ink); text-underline-offset: 3px; }
+.cookies div { display: flex; gap: 8px; }
+.cookies .btn { flex: 1; min-height: 36px; padding: 0 14px; font-size: 14px; }
 .cookies .btn-light { background: var(--surface); }
 .cookies .btn-light:hover { background: var(--sage-soft); }
 
@@ -253,6 +256,7 @@ p { margin: 0; }
 .foot > :last-child { justify-self: end; text-align: right; }
 .foot .wordmark { color: var(--ink); }
 .foot a { text-underline-offset: 3px; }
+.foot-link { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
 /* movimiento */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
@@ -336,8 +340,6 @@ p { margin: 0; }
   .cta > p { margin-top: 12px; }
   .plans > div { padding: 22px; }
   .btn-buy { width: 100%; }
-  .cookies { flex-direction: column; align-items: stretch; }
-  .cookies div > .btn { flex: 1; }
   .quiet { padding-top: 88px; }
 }
 
