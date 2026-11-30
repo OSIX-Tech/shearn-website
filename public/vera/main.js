@@ -246,7 +246,7 @@ function gaAsk() {
   box.className = 'cookies';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-label', 'Aviso de cookies');
-  box.innerHTML = '<p>Usamos Google Analytics para contar las visitas a esta página, solo si aceptas. <a href="/privacidad">Más información</a></p>'
+  box.innerHTML = '<p>Usamos cookies para contar las visitas a esta página, solo si aceptas. <a href="/privacidad">Más información</a></p>'
     + '<div><button class="btn btn-sm btn-light" value="rejected">Rechazar</button><button class="btn btn-sm" value="accepted">Aceptar</button></div>';
   box.addEventListener('click', (ev) => {
     const choice = ev.target.closest('button')?.value;
