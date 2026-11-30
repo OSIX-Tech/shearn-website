@@ -236,16 +236,18 @@ p { margin: 0; }
 .apps .chips a { text-decoration: none; transition: background .2s; }
 .apps .chips a:hover { background: var(--sage-soft); }
 
-/* aviso de cookies (main.js lo crea si aún no has elegido): pequeño, en la esquina, sin tapar la página */
+/* aviso de cookies (main.js lo crea si aún no has elegido): una franja fina a todo el ancho,
+   pegada abajo, en una sola línea siempre que quepa */
 .cookies {
-  position: fixed; z-index: 30; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  width: min(340px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 12px; padding: 16px 18px;
-  border-radius: 18px; background: var(--bg); box-shadow: 0 10px 40px -12px rgba(28, 29, 27, .28);
-  font-size: 14px; line-height: 1.45; color: var(--muted);
+  position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 20px;
+  padding: 8px max(var(--m), env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(var(--m), env(safe-area-inset-left, 0px));
+  background: var(--bg); border-top: 1px solid rgba(28, 29, 27, .08);
+  font-size: 14px; line-height: 1.4; color: var(--muted);
 }
 .cookies a { color: var(--ink); text-underline-offset: 3px; }
-.cookies div { display: flex; gap: 8px; }
-.cookies .btn { flex: 1; min-height: 36px; padding: 0 14px; font-size: 14px; }
+.cookies div { display: flex; gap: 6px; }
+.cookies .btn { min-height: 32px; padding: 0 15px; font-size: 14px; }
 .cookies .btn-light { background: var(--surface); }
 .cookies .btn-light:hover { background: var(--sage-soft); }
 
@@ -309,6 +311,11 @@ p { margin: 0; }
   .plans { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
+  /* franja de cookies: texto a la izquierda y botones a la derecha, en la misma fila */
+  .cookies { flex-wrap: nowrap; justify-content: space-between; gap: 12px; font-size: 13px; }
+  .cookies p { flex: 1; min-width: 0; }
+  .cookies div { flex: none; }
+  .cookies .btn { padding: 0 13px; font-size: 13px; }
   .nopes { margin-top: 80px; }
   .quiet h2 .nowrap { display: inline; white-space: normal; }
   .cam-note { width: 72px; height: 44px; }
