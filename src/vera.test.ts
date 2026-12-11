@@ -1,7 +1,9 @@
-import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import page from '../public/vera/index.html?raw';
 import { BUY_URL, PLAY_URL } from './lib/constants';
+
+// Lazy glob: only the file names are read (keys), the video is never loaded.
+const media = Object.keys(import.meta.glob('../public/vera/video/*'));
 
 // /vera is a static page (public/vera), outside the React app, so it can't import the constants.
 test('vera sells through the Stripe checkout and links the app and the sale terms', () => {
@@ -27,6 +29,6 @@ test('vera has a canonical URL and structured data that match the visible prices
   expect(video.publisher).toEqual({ '@id': 'https://weshearn.com/#organization' });
   for (const url of [video.contentUrl, video.thumbnailUrl, video.caption.contentUrl]) {
     expect(url.startsWith('https://weshearn.com/')).toBe(true);
-    expect(existsSync(`public${new URL(url).pathname}`)).toBe(true);
+    expect(media).toContain(`../public${new URL(url).pathname}`);
   }
 });
