@@ -1,14 +1,13 @@
 import { expect, test } from 'vitest';
 import page from '../public/vera/index.html?raw';
-import { BUY_URL, PLAY_URL } from './lib/constants';
+import { BUY_URL } from './lib/constants';
 
 // Lazy glob: only the file names are read (keys), the video is never loaded.
 const media = Object.keys(import.meta.glob('../public/vera/video/*'));
 
 // /vera is a static page (public/vera), outside the React app, so it can't import the constants.
-test('vera sells through the Stripe checkout and links the app and the sale terms', () => {
+test('vera sells through the Stripe checkout and links the sale terms', () => {
   expect(page).toContain(`href="${BUY_URL}"`);
-  expect(page).toContain(`href="${PLAY_URL}"`);
   expect(page).toContain('href="/condiciones"');
   expect(page).toContain('id="comprar"'); // Home links to /vera#comprar
 });

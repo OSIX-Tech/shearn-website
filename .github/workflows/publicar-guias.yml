@@ -1,0 +1,91 @@
+# Publica las guías de programadas/ cuya fecha ha llegado. Ver plantillas/programar-guia.md.
+# Para desactivarlo: Actions > «Publicar guías programadas» > ⋯ > Disable workflow
+# (o borrar este fichero). Las guías en programadas/ no se publican solas si está apagado.
+name: Publicar guías programadas
+
+on:
+  schedule:
+    # 04:17 UTC = 05:17 en Madrid en invierno (CET, UTC+1) y 06:17 en verano (CEST, UTC+2).
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-guias
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SITIO: https://weshearn.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Publicar las guías vencidas
+        id: publicar
+        run: |
+          node scripts/publicar-programadas.mjs > "$RUNNER_TEMP/publicadas.txt"
+          if [ -s "$RUNNER_TEMP/publicadas.txt" ]; then
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+            echo "slugs=$(grep -v '/vera/guias$' "$RUNNER_TEMP/publicadas.txt" | sed 's|.*/vera/||' | paste -sd, - | sed 's/,/, /g')" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=false" >> "$GITHUB_OUTPUT"
+            echo "Nada que publicar hoy."
+          fi
+
+      - name: Instalar dependencias
+        if: steps.publicar.outputs.hay == 'true'
+        run: npm ci
+
+      - name: Pruebas, pruebas del script y build
+        if: steps.publicar.outputs.hay == 'true'
+        run: |
+          npm test
+          node --test scripts/*.test.mjs
+          npm run build
+
+      - name: Confirmar y subir a master
+        if: steps.publicar.outputs.hay == 'true'
+        env:
+          SLUGS: ${{ steps.publicar.outputs.slugs }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add programadas public vercel.json
+          git commit -m "feat(vera): publica la guía programada: ${SLUGS}" -m 'Publicación automática (workflow publicar-guias).'
+          git push origin HEAD:master
+
+      - name: Esperar a que las URLs respondan 200
+        if: steps.publicar.outputs.hay == 'true'
+        run: |
+          fallo=0
+          while read -r url; do
+            ok=0
+            for intento in $(seq 1 40); do   # 40 x 15 s = 10 minutos como máximo
+              codigo=$(curl -s -o /dev/null -w '%{http_code}' "${url}?comprobar=${GITHUB_RUN_ID}-${intento}" || true)
+              if [ "$codigo" = "200" ]; then ok=1; break; fi
+              sleep 15
+            done
+            if [ "$ok" = 1 ]; then echo "200 ${url}"; else echo "::error::${url} no responde 200 tras 10 minutos (último código: ${codigo})"; fallo=1; fi
+          done < "$RUNNER_TEMP/publicadas.txt"
+          exit "$fallo"
+
+      - name: Avisar a IndexNow
+        if: steps.publicar.outputs.hay == 'true'
+        run: |
+          clave=$(ls public | grep -E '^[0-9a-f]{32}\.txt$' | sed 's/\.txt$//')
+          lista=$(sed 's/.*/"&"/' "$RUNNER_TEMP/publicadas.txt" | paste -sd, -)
+          curl -sS --fail-with-body -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"weshearn.com\",\"key\":\"${clave}\",\"keyLocation\":\"${SITIO}/${clave}.txt\",\"urlList\":[${lista}]}"

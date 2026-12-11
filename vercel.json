@@ -5,6 +5,7 @@
   ],
   "rewrites": [
     { "source": "/vera", "destination": "/vera/index.html" },
+    { "source": "/vera/guias", "destination": "/vera/guias/index.html" },
     { "source": "/vera/suspenso-matematicas", "destination": "/vera/suspenso-matematicas/index.html" },
     { "source": "/socratic", "destination": "/index.html" },
     { "source": "/aviso-legal", "destination": "/index.html" },
