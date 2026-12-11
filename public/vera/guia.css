@@ -40,3 +40,11 @@
   .breve { margin-bottom: 72px; }
   .breve > div { padding: 24px 22px; }
 }
+
+/* /vera/guias: lista de guías (el script scripts/publicar-programadas.mjs regenera el <ul>) */
+.lista-guias { list-style: none; padding: 0; }
+.lista-guias li { margin-top: 32px; padding-top: 28px; border-top: 1px solid #DEE0DA; }
+.lista-guias li:first-child { border-top: 0; padding-top: 0; }
+.lista-guias a { font-size: 24px; line-height: 1.25; font-weight: 500; }
+.lista-guias p { margin-top: 8px; }
+.lista-guias time { display: block; margin-top: 8px; font-size: var(--t-small); color: var(--muted); }
