@@ -1,0 +1,8 @@
+# weshearn.com: todo el sitio es público. Se permite a todos los rastreadores,
+# incluidos los de buscadores (Googlebot, Bingbot) y los de asistentes de IA
+# (OAI-SearchBot, GPTBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot,
+# Google-Extended…), que siguen la regla general.
+User-agent: *
+Allow: /
+
+Sitemap: https://weshearn.com/sitemap.xml
