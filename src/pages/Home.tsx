@@ -349,8 +349,8 @@ const Home: React.FC = () => {
                   <h3 className="font-display text-3xl md:text-4xl font-bold group-hover:text-[#82ff00] transition-colors">
                     Vera
                   </h3>
-                  <span className="text-[11px] font-medium tracking-wide uppercase text-gray-400 bg-white/5 border border-white/10 rounded-full px-2.5 py-1 mt-2">
-                    Pronto
+                  <span className="text-[11px] font-medium tracking-wide uppercase text-[#82ff00] bg-[#82ff00]/10 rounded-full px-2.5 py-1 mt-2">
+                    Disponible
                   </span>
                 </div>
                 <p className="text-gray-400 text-base md:text-lg leading-relaxed mb-6">
