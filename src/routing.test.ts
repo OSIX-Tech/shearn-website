@@ -1,0 +1,31 @@
+import { expect, test } from 'vitest';
+import app from './App.tsx?raw';
+import vercel from '../vercel.json';
+import sitemap from '../public/sitemap.xml?raw';
+import robots from '../public/robots.txt?raw';
+import notFound from '../public/404.html?raw';
+
+// The SPA routes declared in App.tsx, except '/' (served by index.html itself) and the '*' fallback.
+const spa_routes = [...app.matchAll(/path="(\/[^"]+)"/g)].map((m) => m[1]);
+
+// Without a catch-all rewrite, a route missing here would be a 404 in production.
+test('vercel rewrites /vera and every SPA route, and nothing else', () => {
+  expect(spa_routes.length).toBeGreaterThan(0);
+  const rewrites = Object.fromEntries(vercel.rewrites.map((r) => [r.source, r.destination]));
+  expect(Object.keys(rewrites).sort()).toEqual(['/vera', ...spa_routes].sort());
+  expect(rewrites['/vera']).toBe('/vera/index.html');
+  spa_routes.forEach((route) => expect(rewrites[route]).toBe('/index.html'));
+});
+
+test('the sitemap lists every page and robots.txt points to it', () => {
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const expected = ['/', '/vera', ...spa_routes].map((p) => `https://weshearn.com${p}`);
+  expect(urls.sort()).toEqual(expected.sort());
+  expect(robots).toContain('Sitemap: https://weshearn.com/sitemap.xml');
+  expect(robots).not.toMatch(/^Disallow:\s*\S/m);
+});
+
+test('unknown URLs get a 404 page that leads back to the site', () => {
+  expect(notFound).toContain('href="/"');
+  expect(notFound).toContain('href="/vera"');
+});

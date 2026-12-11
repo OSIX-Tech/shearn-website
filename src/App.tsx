@@ -5,12 +5,14 @@ import AvisoLegal from './pages/AvisoLegal';
 import Privacidad from './pages/Privacidad';
 import Condiciones from './pages/Condiciones';
 import ScrollToTop from './components/ScrollToTop';
+import Canonical from './components/Canonical';
 import CookieBanner from './components/CookieBanner';
 
 function App() {
   return (
     <Router>
       <ScrollToTop />
+      <Canonical />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/socratic" element={<SocraticLanding />} />

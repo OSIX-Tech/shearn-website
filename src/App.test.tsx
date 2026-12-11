@@ -13,6 +13,8 @@ test.each(['/', '/socratic', '/aviso-legal', '/privacidad', '/condiciones'])('%s
   window.history.pushState({}, '', path);
   render(<App />);
   expect(screen.getAllByAltText('Shearn').length).toBeGreaterThan(0);
+  expect(document.head.querySelectorAll('link[rel="canonical"]').length).toBe(1);
+  expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://weshearn.com${path}`);
 });
 
 // /vera is a static page outside the SPA: a client-side navigation would hit the catch-all and land on '/'.

@@ -1,6 +1,13 @@
 {
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/contacto", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/vera", "destination": "/vera/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/socratic", "destination": "/index.html" },
+    { "source": "/aviso-legal", "destination": "/index.html" },
+    { "source": "/privacidad", "destination": "/index.html" },
+    { "source": "/condiciones", "destination": "/index.html" }
   ]
 }
