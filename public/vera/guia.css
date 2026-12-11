@@ -1,0 +1,42 @@
+/* Guías de /vera (public/vera/<slug>/index.html). Va después de estilos.css, que pone la barra,
+   el pie, los colores y las fuentes; aquí solo el texto largo, las tablas y los recuadros. Sin JS. */
+.guia { max-width: 760px; margin: 0 auto; padding: 32px var(--m) 0; }
+.migas { font-size: var(--t-small); color: var(--muted); }
+.migas a { text-underline-offset: 3px; }
+.guia h1 { margin-top: 24px; font-size: clamp(36px, 4.8vw, 56px); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }
+.guia .entrada { margin-top: 28px; font-size: 21px; line-height: 1.5; }
+.guia .firma { margin-top: 20px; font-size: var(--t-small); color: var(--muted); }
+.guia h2 { margin-top: 72px; font-size: clamp(28px, 3vw, 38px); line-height: 1.12; text-wrap: balance; }
+.guia h3 { margin-top: 40px; font-size: 25px; }
+.guia p, .guia ul, .guia ol { margin-top: 18px; }
+.guia ul, .guia ol { padding-left: 1.3em; }
+.guia li + li { margin-top: 8px; }
+.guia li > ul { margin-top: 10px; }
+.guia a { text-underline-offset: 3px; }
+.guia a.link { text-decoration: none; }
+.guia .recuadro { margin-top: 28px; padding: 24px 28px; background: var(--sage-soft); border-radius: 22px; }
+.guia .recuadro p { margin: 0; }
+.tabla { margin: 24px calc(-1 * var(--m)) 0; padding: 0 var(--m); overflow-x: auto; }
+.tabla table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.tabla th, .tabla td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #DEE0DA; }
+.tabla th { font-weight: 600; border-bottom: 2px solid var(--ink); }
+.tabla th[scope="row"] { font-weight: 600; border-bottom-width: 1px; border-bottom-color: #DEE0DA; }
+.tabla td small { color: var(--muted); }
+.guia .fuentes { font-size: 16px; color: var(--muted); }
+.guia .fuentes a { color: var(--ink); }
+
+/* «Vera en breve»: igual en todas las guías (el test lo compara con plantillas/guia.html) */
+.breve { max-width: 760px; margin: 88px auto 120px; padding: 0 var(--m); }
+.breve > div { padding: 32px 36px; background: var(--surface); border-radius: var(--r); }
+.breve h2 { font-size: 30px; }
+.breve p, .breve ul { margin-top: 14px; font-size: 17px; }
+.breve ul { padding-left: 1.2em; }
+.breve li + li { margin-top: 6px; }
+.breve .link { display: inline-block; margin-top: 18px; }
+
+@media (max-width: 520px) {
+  .guia .entrada { font-size: 19px; }
+  .guia h2 { margin-top: 56px; }
+  .breve { margin-bottom: 72px; }
+  .breve > div { padding: 24px 22px; }
+}
