@@ -1,6 +1,5 @@
 import { expect, test } from 'vitest';
 import page from '../public/vera/index.html?raw';
-import vercel from '../vercel.json';
 import { BUY_URL, PLAY_URL } from './lib/constants';
 
 // /vera is a static page (public/vera), outside the React app, so it can't import the constants.
@@ -11,8 +10,15 @@ test('vera sells through the Stripe checkout and links the app and the sale term
   expect(page).toContain('id="comprar"'); // Home links to /vera#comprar
 });
 
-test('vercel serves /vera before the SPA fallback', () => {
-  const sources = vercel.rewrites.map((r) => r.source);
-  expect(sources).toContain('/vera');
-  expect(sources.indexOf('/vera')).toBeLessThan(sources.indexOf('/(.*)'));
+test('vera has a canonical URL and structured data that match the visible prices', () => {
+  expect(page).toContain('<link rel="canonical" href="https://weshearn.com/vera">');
+  const blocks = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  expect(blocks.length).toBe(1);
+  const graph = JSON.parse(blocks[0][1])['@graph'];
+  const product = graph.find((n: { '@type': string }) => n['@type'] === 'Product');
+  const [pen, subscription] = product.offers.priceSpecification.priceComponent;
+  expect(product.offers.price).toBe('89.00');
+  expect(pen.price).toBe('89.00');
+  expect(subscription.price).toBe('30.00');
+  expect(page).toContain('<b>89 €</b> IVA incluido <span>+ suscripción de 30 €/mes</span>');
 });
