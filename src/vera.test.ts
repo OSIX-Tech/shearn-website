@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import page from '../public/vera/index.html?raw';
 import { BUY_URL, PLAY_URL } from './lib/constants';
@@ -21,4 +22,11 @@ test('vera has a canonical URL and structured data that match the visible prices
   expect(pen.price).toBe('89.00');
   expect(subscription.price).toBe('30.00');
   expect(page).toContain('<b>89 €</b> IVA incluido <span>+ suscripción de 30 €/mes</span>');
+  const video = graph.find((n: { '@type': string }) => n['@type'] === 'VideoObject');
+  expect(video).toBeDefined();
+  expect(video.publisher).toEqual({ '@id': 'https://weshearn.com/#organization' });
+  for (const url of [video.contentUrl, video.thumbnailUrl, video.caption.contentUrl]) {
+    expect(url.startsWith('https://weshearn.com/')).toBe(true);
+    expect(existsSync(`public${new URL(url).pathname}`)).toBe(true);
+  }
 });
