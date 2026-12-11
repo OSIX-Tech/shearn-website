@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0..100,0..1&family=Inter+Tight:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/vera/estilos.css">
 <link rel="stylesheet" href="/vera/pen3d.css">
+<link rel="stylesheet" href="/vera/video.css">
 </head>
 <body>
 
@@ -57,6 +58,20 @@
         <span>Cámara</span>
       </div>
       <p class="bubble b-v2"><b><i class="dot"></i>Vera</b>¿Por qué 2 y no 4?</p>
+    </div>
+  </section>
+
+  <section id="video" class="film" aria-labelledby="t-film">
+    <h2 id="t-film" class="rv">Vera en <span>un minuto.</span></h2>
+    <figure class="vid rv" data-vid>
+      <video playsinline preload="none" width="1920" height="1080" poster="/vera/video/vera-en-un-minuto.jpg" aria-label="Vídeo: Vera en un minuto">
+        <source src="/vera/video/vera-en-un-minuto.mp4" type="video/mp4">
+        <track kind="captions" srclang="es" label="Español" src="/vera/video/vera-en-un-minuto.es.vtt">
+      </video>
+      <button class="vid-play" type="button"><svg viewBox="0 0 12 14" aria-hidden="true" focusable="false"><path d="M1 1.3v11.4a1 1 0 0 0 1.5.86l9.6-5.7a1 1 0 0 0 0-1.72L2.5.44A1 1 0 0 0 1 1.3z"/></svg><span class="vid-label">Ver el vídeo</span><span class="vid-len">0:59</span></button>
+    </figure>
+    <div class="vid-actions rv">
+      <a class="btn" href="#comprar" data-vid-cta>Comprar Vera</a>
     </div>
   </section>
 
@@ -220,5 +235,6 @@
 
 <script src="/vera/main.js" defer></script>
 <script type="module" src="/vera/pen3d.js"></script>
+<script type="module" src="/vera/video.js"></script>
 </body>
 </html>
