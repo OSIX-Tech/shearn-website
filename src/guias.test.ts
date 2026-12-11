@@ -113,7 +113,7 @@ function checkPage(path: string, html: string, fecha?: string) {
       }
     });
 
-    test('links only to pages, sections and files that exist', () => linksExist(html));
+    test('links only to pages, sections and files that exist', () => linksExist(html, fecha));
 
     test('shares the header, «Vera en breve» and the footer with the template', () => {
       SHARED.forEach((block) => expect(html.match(block)?.[0]).toBe(template.match(block)?.[0]));
@@ -126,7 +126,11 @@ function checkPage(path: string, html: string, fecha?: string) {
   });
 }
 
-function linksExist(html: string) {
+// A queued page may also link to another queued page that goes live on an earlier date.
+const liveBefore = (target: string, fecha?: string) =>
+  fecha !== undefined && queue.some((e) => `/vera/${e.slug}` === target && e.fecha < fecha);
+
+function linksExist(html: string, fecha?: string) {
   for (const [, link] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https:|mailto:)/.test(link)) continue;
     const [target, fragment] = link.split('#');
@@ -134,7 +138,7 @@ function linksExist(html: string) {
       expect(html, link).toContain(`id="${fragment}"`);
       continue;
     }
-    expect(routes.includes(target) || files.includes(target), link).toBe(true);
+    expect(routes.includes(target) || files.includes(target) || liveBefore(target, fecha), link).toBe(true);
     if (fragment && target === '/vera') expect(vera, link).toContain(`id="${fragment}"`);
   }
 }
