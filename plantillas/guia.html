@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+  Plantilla de las guías de /vera. No se publica (está fuera de public/).
+
+  Para una guía nueva:
+  1. Copia este fichero a public/vera/<slug>/index.html y sustituye cada {{…}}; borra este comentario.
+  2. vercel.json: { "source": "/vera/<slug>", "destination": "/vera/<slug>/index.html" }.
+  3. public/sitemap.xml: <loc>https://weshearn.com/vera/<slug></loc> con <lastmod> igual a dateModified.
+  4. La cabecera, «Vera en breve» y el pie se copian tal cual: src/guias.test.ts los compara con esta plantilla.
+     Si cambian, se cambian aquí y en todas las guías a la vez.
+  5. npm test: title (≤ 65), description (≤ 155), canonical, un solo H1, JSON-LD, fechas, enlaces y marcadores.
+
+  {{FECHA}} es AAAA-MM-DD; {{FECHA_LARGA}}, la misma fecha escrita: «11 de diciembre de 2026».
+  Cuando se actualice el contenido: dateModified, <lastmod> y un «· Actualizado el <time …>» en la firma.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPCION}}">
+<link rel="canonical" href="https://weshearn.com/vera/{{SLUG}}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Shearn">
+<meta property="og:url" content="https://weshearn.com/vera/{{SLUG}}">
+<meta property="og:title" content="{{TITLE}}">
+<meta property="og:description" content="{{DESCRIPCION}}">
+<meta property="og:image" content="https://weshearn.com/vera/img/boli-negro.jpg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Bolígrafo Vera, un Neo smartpen M1+ negro, con su capuchón al lado">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://weshearn.com/#organization",
+      "name": "Shearn",
+      "url": "https://weshearn.com/",
+      "logo": "https://weshearn.com/favicon.png"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://weshearn.com/vera/{{SLUG}}",
+      "url": "https://weshearn.com/vera/{{SLUG}}",
+      "name": "{{TITLE}}",
+      "inLanguage": "es-ES",
+      "breadcrumb": { "@id": "https://weshearn.com/vera/{{SLUG}}#migas" }
+    },
+    {
+      "@type": "Article",
+      "@id": "https://weshearn.com/vera/{{SLUG}}#guia",
+      "headline": "{{H1}}",
+      "description": "{{DESCRIPCION}}",
+      "datePublished": "{{FECHA}}",
+      "dateModified": "{{FECHA}}",
+      "inLanguage": "es-ES",
+      "mainEntityOfPage": { "@id": "https://weshearn.com/vera/{{SLUG}}" },
+      "author": { "@id": "https://weshearn.com/#organization" },
+      "publisher": { "@id": "https://weshearn.com/#organization" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://weshearn.com/vera/{{SLUG}}#migas",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Vera", "item": "https://weshearn.com/vera" },
+        { "@type": "ListItem", "position": 2, "name": "{{MIGA}}", "item": "https://weshearn.com/vera/{{SLUG}}" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/vera/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,0..100,0..1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/vera/estilos.css">
+<link rel="stylesheet" href="/vera/guia.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="wordmark" href="/vera">Vera</a>
+  <nav aria-label="Secciones">
+    <a href="/vera#como">Cómo funciona</a>
+    <a href="/vera#dudas">Dudas</a>
+  </nav>
+  <a class="btn btn-sm" href="/vera">Conocer Vera</a>
+</header>
+
+<main>
+<article class="guia">
+  <nav class="migas" aria-label="Migas de pan"><a href="/vera">Vera</a> › <span aria-current="page">{{MIGA}}</span></nav>
+
+  <h1>{{H1}}</h1>
+  <p class="entrada">{{ENTRADA: la respuesta en dos o tres frases, sin preámbulo}}</p>
+  <p class="firma">Equipo de Vera (Shearn) · Publicado el <time datetime="{{FECHA}}">{{FECHA_LARGA}}</time></p>
+
+  <h2>{{H2}}</h2>
+  <p>{{TEXTO}}</p>
+  <div class="recuadro">
+    <p>{{RECUADRO, si hace falta}}</p>
+  </div>
+  <div class="tabla">
+    <table>
+      <thead><tr><th scope="col">{{COLUMNA}}</th></tr></thead>
+      <tbody><tr><td>{{CELDA}}</td></tr></tbody>
+    </table>
+  </div>
+
+  <h2>Cómo hemos hecho esta guía</h2>
+  <p>{{CÓMO SE HA HECHO}}</p>
+  <p>Fuentes, consultadas el {{FECHA_LARGA}}:</p>
+  <ul class="fuentes">
+    <li><a href="{{URL}}">{{FUENTE}}</a>{{DETALLE}}</li>
+  </ul>
+</article>
+
+<aside class="breve" aria-labelledby="t-breve">
+  <div>
+    <h2 id="t-breve">Vera en breve</h2>
+    <p>Vera, de Shearn, es un tutor de matemáticas con IA para ESO y bachillerato. El alumno escribe en papel con un bolígrafo inteligente; Vera lee lo que escribe, le escucha y le pregunta hasta que lo entiende, sin darle la respuesta.</p>
+    <ul>
+      <li><b>89 €</b> el bolígrafo con 2 cuadernos, pago único, IVA incluido.</li>
+      <li><b>30 €/mes</b> de suscripción, sin permanencia. Empieza cuando activas el bolígrafo y, como tarde, a los 15 días de la compra.</li>
+      <li>Necesita un móvil o tableta Android con Bluetooth e internet.</li>
+    </ul>
+    <a class="link" href="/vera">Conocer Vera</a>
+  </div>
+</aside>
+</main>
+
+<footer class="foot">
+  <span class="wordmark">Vera</span>
+  <p>Un producto de <a href="/">Shearn, S.L.</a> · <a href="mailto:info@weshearn.com">info@weshearn.com</a></p>
+  <p><a href="/privacidad">Privacidad</a> · <a href="/aviso-legal">Aviso legal</a> · <a href="/condiciones">Condiciones de venta</a> · © 2026</p>
+</footer>
+
+</body>
+</html>
