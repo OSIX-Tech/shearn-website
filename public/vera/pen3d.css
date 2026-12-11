@@ -10,3 +10,7 @@
 .pen-3d.has-3d { opacity: 1; }
 .pen-3d ~ .pen { transition: opacity .8s ease; }
 .pen-3d.has-3d ~ .pen { opacity: 0 !important; pointer-events: none; }
+
+/* .pen-3d starts above .pen-stage (top: -10%) and, once pen3d.js makes it draggable, it covered
+   the lower half of the hero buttons: a click there grabbed the pen instead of the button. */
+.hero-actions { position: relative; z-index: 4; }
