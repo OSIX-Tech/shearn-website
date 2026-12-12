@@ -20,6 +20,12 @@ test('vera has a canonical URL and structured data that match the visible prices
   const product = graph.find((n: { '@type': string }) => n['@type'] === 'Product');
   const [pen, subscription] = product.offers.priceSpecification.priceComponent;
   expect(product.offers.price).toBe('89.00');
+  expect(product.brand['@type']).toBe('Brand');
+  expect(product.brand.name.trim().length).toBeGreaterThan(0);
+  expect(product.offers.seller).toEqual({ '@id': 'https://weshearn.com/#organization' });
+  expect(product.offers.hasMerchantReturnPolicy.returnFees).toBe(
+    'https://schema.org/ReturnFeesCustomerResponsibility',
+  );
   expect(pen.price).toBe('89.00');
   expect(subscription.price).toBe('30.00');
   expect(page).toContain('<b>89 €</b> IVA incluido <span>+ suscripción de 30 €/mes</span>');
