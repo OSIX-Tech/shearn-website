@@ -1,6 +1,6 @@
 # Cómo programar una guía
 
-Una guía ya escrita y aprobada puede salir sola en su fecha, sin que nadie tenga que abrir una sesión ni el portátil. La cola está en `programadas/` (fuera de `public/`, así que no se sirve) y un workflow de GitHub Actions publica cada día lo que ha vencido.
+Una guía ya escrita y aprobada puede salir sola en su fecha, sin que nadie tenga que abrir una sesión ni el portátil. La cola está en `programadas/` (fuera de `public/`, así que no se sirve) y un workflow de GitHub Actions publica lo que ha vencido (se ejecuta cada tres horas).
 
 ## Programar una guía (3 pasos)
 
@@ -12,7 +12,7 @@ No hace falta tocar `vercel.json`, el sitemap ni la lista de `/vera/guias`: lo h
 
 ## Qué pasa el día de la publicación
 
-El workflow `.github/workflows/publicar-guias.yml` se ejecuta cada día a las 04:17 UTC (05:17 en Madrid en invierno, 06:17 en verano). Para cada entrada con `fecha` igual o anterior a hoy (hora de Madrid), `scripts/publicar-programadas.mjs`:
+El workflow `.github/workflows/publicar-guias.yml` se ejecuta cada tres horas (minuto 17 de las 00, 03, 06… UTC), porque GitHub retrasa las ejecuciones programadas muchas horas; una guía sale en la primera ejecución que empiece después de la medianoche de Madrid de su fecha. Para cada entrada con `fecha` igual o anterior a hoy (hora de Madrid), `scripts/publicar-programadas.mjs`:
 
 - comprueba que la fecha visible y las del JSON-LD son la del manifiesto (si no, falla sin cambiar nada);
 - mueve `programadas/<slug>/` a `public/vera/<slug>/`;
