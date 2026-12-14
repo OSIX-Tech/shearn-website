@@ -5,8 +5,12 @@ name: Publicar guías programadas
 
 on:
   schedule:
-    # 04:17 UTC = 05:17 en Madrid en invierno (CET, UTC+1) y 06:17 en verano (CEST, UTC+2).
-    - cron: '17 4 * * *'
+    # Corre cada tres horas porque GitHub retrasa las ejecuciones programadas muchas horas
+    # (se observaron unas 15 horas los días 12 y 13 de diciembre de 2026). Cada ejecución
+    # publica solo las páginas cuya fecha ya ha llegado en Europe/Madrid y, si no hay
+    # ninguna, no hace nada; así una página sale en la primera ejecución que empiece
+    # después de la medianoche de Madrid.
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 permissions:
