@@ -10,6 +10,7 @@
     { "source": "/vera/vera-o-photomath", "destination": "/vera/vera-o-photomath/index.html" },
     { "source": "/vera/copiar-con-ia", "destination": "/vera/copiar-con-ia/index.html" },
     { "source": "/vera/vera-o-profesor-particular", "destination": "/vera/vera-o-profesor-particular/index.html" },
+    { "source": "/vera/vera-o-chatgpt", "destination": "/vera/vera-o-chatgpt/index.html" },
     { "source": "/socratic", "destination": "/index.html" },
     { "source": "/aviso-legal", "destination": "/index.html" },
     { "source": "/privacidad", "destination": "/index.html" },
