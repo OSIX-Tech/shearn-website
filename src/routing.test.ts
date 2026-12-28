@@ -4,6 +4,7 @@ import vercel from '../vercel.json';
 import sitemap from '../public/sitemap.xml?raw';
 import robots from '../public/robots.txt?raw';
 import notFound from '../public/404.html?raw';
+import shell from '../index.html?raw';
 
 // The SPA routes declared in App.tsx, except '/' (served by index.html itself) and the '*' fallback.
 const spa_routes = [...app.matchAll(/path="(\/[^"]+)"/g)].map((m) => m[1]);
@@ -36,4 +37,17 @@ test('the sitemap lists every page and robots.txt points to it', () => {
 test('unknown URLs get a 404 page that leads back to the site', () => {
   expect(notFound).toContain('href="/"');
   expect(notFound).toContain('href="/vera"');
+});
+
+// index.html is the shell of every SPA route. A crawler that does not run JavaScript only sees what
+// is in the HTML, so <noscript> carries the text and the links to the rest of the site. With
+// JavaScript on nothing of it is painted, and #root must stay empty (React fills it).
+test('the SPA shell has crawlable text and links in <noscript>, and an empty #root', () => {
+  const noscript = shell.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] ?? '';
+  expect(noscript).toMatch(/<h1>[^<]+<\/h1>/);
+  const hrefs = [...noscript.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+  ['/vera', '/vera/guias', '/socratic', '/condiciones', '/privacidad', '/aviso-legal'].forEach((href) =>
+    expect(hrefs).toContain(href),
+  );
+  expect(shell).toMatch(/<div id="root"><\/div>/);
 });
