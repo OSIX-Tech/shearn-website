@@ -12,6 +12,7 @@
     { "source": "/vera/vera-o-profesor-particular", "destination": "/vera/vera-o-profesor-particular/index.html" },
     { "source": "/vera/vera-o-chatgpt", "destination": "/vera/vera-o-chatgpt/index.html" },
     { "source": "/vera/papel-y-boli-con-ia", "destination": "/vera/papel-y-boli-con-ia/index.html" },
+    { "source": "/vera/boligrafo-inteligente-con-ia", "destination": "/vera/boligrafo-inteligente-con-ia/index.html" },
     { "source": "/socratic", "destination": "/index.html" },
     { "source": "/aviso-legal", "destination": "/index.html" },
     { "source": "/privacidad", "destination": "/index.html" },
